@@ -9,4 +9,9 @@ Small lab showing basic SIEM detection work in Splunk.
 - `dashboards/` : exported SOC Threat Monitoring dashboard (JSON)
 
 ## Limitations
-Small synthetic dataset and simple threshold queries. No time windows, tuning, or MITRE ATT&CK mapping yet.
+Small synthetic dataset and simple threshold queries. The SSH search uses a fixed five-minute window and a lab threshold of five failures. Production tuning and MITRE ATT&CK mapping remain future work.
+
+
+## Featured Investigation
+
+[SSH Authentication Alert Triage](detection-usecases/ssh-alert-triage.md) documents the evidence, timeline, false-positive considerations, and escalation decision. Expected SPL results are based on manual review of the synthetic log. In-platform validation is pending.
