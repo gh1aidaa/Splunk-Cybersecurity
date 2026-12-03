@@ -1,3 +1,9 @@
-index=security sourcetype=linux_ssh
-| stats count by src_ip
-| where count > 10
+index=security sourcetype=linux_ssh "Failed password"
+| rex field=_raw "^\w+\s+\d+\s+\d{2}:\d{2}:\d{2}\s+(?<ssh_host>\S+)\s+sshd\[\d+\]: Failed password for (?:invalid user )?(?<ssh_account>\S+) from (?<ssh_src>\S+) port \d+"
+| where isnotnull(ssh_host) AND isnotnull(ssh_account) AND isnotnull(ssh_src)
+| bin _time span=5m
+| stats count AS failed_attempts values(ssh_account) AS targeted_accounts BY _time ssh_host ssh_src
+| where failed_attempts >= 5
+| sort 0 _time ssh_host ssh_src
+| rename _time AS window_start
+| convert ctime(window_start)
